@@ -1,6 +1,9 @@
+module.exports = api => {
+  const isTest = api.env('test')
 
-module.exports = {
-  presets: [
-    '@quasar/babel-preset-app'
-  ]
+  return {
+    presets: isTest
+      ? [['@babel/preset-env', { targets: { node: 'current' } }]]
+      : ['@quasar/babel-preset-app']
+  }
 }
