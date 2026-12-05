@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1796443092131" clover="3.2.0">
-  <project timestamp="1796443092131" name="All files">
-    <metrics statements="25" coveredstatements="15" conditionals="2" coveredconditionals="0" methods="12" coveredmethods="4" elements="39" coveredelements="19" complexity="0" loc="25" ncloc="25" packages="6" files="9" classes="9"/>
+<coverage generated="1796443134193" clover="3.2.0">
+  <project timestamp="1796443134193" name="All files">
+    <metrics statements="25" coveredstatements="16" conditionals="2" coveredconditionals="2" methods="12" coveredmethods="9" elements="39" coveredelements="27" complexity="0" loc="25" ncloc="25" packages="6" files="9" classes="9"/>
     <package name="src">
       <metrics statements="2" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
       <file name="App.vue" path="/workspace/repo/src/App.vue">
@@ -20,31 +20,31 @@
       </file>
     </package>
     <package name="src.layouts">
-      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
       <file name="MainLayout.vue" path="/workspace/repo/src/layouts/MainLayout.vue">
-        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="1" count="3" type="stmt"/>
-        <line num="125" count="1" type="stmt"/>
+        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="43" type="stmt"/>
+        <line num="125" count="2" type="stmt"/>
       </file>
     </package>
     <package name="src.pages">
-      <metrics statements="8" coveredstatements="8" conditionals="2" coveredconditionals="0" methods="3" coveredmethods="0"/>
+      <metrics statements="8" coveredstatements="8" conditionals="2" coveredconditionals="2" methods="3" coveredmethods="3"/>
       <file name="Error404.vue" path="/workspace/repo/src/pages/Error404.vue">
-        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="1" count="3" type="stmt"/>
-        <line num="24" count="1" type="stmt"/>
+        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="21" type="stmt"/>
+        <line num="24" count="2" type="stmt"/>
       </file>
       <file name="PageAbout.vue" path="/workspace/repo/src/pages/PageAbout.vue">
-        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="1" count="3" type="stmt"/>
-        <line num="10" count="1" type="stmt"/>
+        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="18" type="stmt"/>
+        <line num="10" count="2" type="stmt"/>
       </file>
       <file name="PageHome.vue" path="/workspace/repo/src/pages/PageHome.vue">
-        <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="1" count="3" type="cond" truecount="0" falsecount="2"/>
-        <line num="107" count="1" type="stmt"/>
-        <line num="109" count="1" type="stmt"/>
-        <line num="110" count="1" type="stmt"/>
+        <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="1" count="58" type="cond" truecount="2" falsecount="0"/>
+        <line num="107" count="2" type="stmt"/>
+        <line num="109" count="2" type="stmt"/>
+        <line num="110" count="2" type="stmt"/>
       </file>
     </package>
     <package name="src.router">
@@ -66,10 +66,10 @@
       </file>
     </package>
     <package name="src.utils">
-      <metrics statements="1" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
       <file name="relativeDate.js" path="/workspace/repo/src/utils/relativeDate.js">
-        <metrics statements="1" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="11" count="0" type="stmt"/>
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="11" count="10" type="stmt"/>
       </file>
     </package>
   </project>
