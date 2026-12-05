@@ -16,6 +16,7 @@
     "quasar": "^1.0.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.22.0",
     "@quasar/app": "^2.0.0",
     "@vue/test-utils": "^1.0.0",
     "babel-jest": "^26.0.0",
@@ -27,6 +28,9 @@
     "jest": "^26.0.0",
     "jest-environment-jsdom": "^26.0.0",
     "vue-jest": "^3.0.0"
+  },
+  "overrides": {
+    "@babel/core": "^7.22.0"
   },
   "browserslist": [
     "last 10 Chrome versions",
