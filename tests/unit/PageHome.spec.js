@@ -27,10 +27,6 @@ import PageHome from 'src/pages/PageHome.vue'
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
-function getCollectionMock () {
-  return db.collection('qweets')
-}
-
 function mountPageHome (overrides = {}) {
   return shallowMount(PageHome, {
     stubs: {
@@ -67,7 +63,6 @@ describe('PageHome.vue', () => {
     // After clearAllMocks, re-wire the internal chain so methods still work
     collectionResult = db.collection.mock
       ? (() => {
-          // Re-create a fresh chain on the existing mock
           const mockUpdate = jest.fn(() => Promise.resolve())
           const mockDelete = jest.fn(() => Promise.resolve())
           const mockAdd = jest.fn(() => Promise.resolve({ id: 'new-id' }))
@@ -277,6 +272,20 @@ describe('PageHome.vue', () => {
   })
 
   describe('relativeDate filter', () => {
+    // Use a fixed system time so both the filter's `new Date()` and the
+    // test's `new Date()` resolve to identical values, making the
+    // formatDistance comparison deterministic.
+    const FROZEN_NOW = new Date('2021-01-26T12:00:00.000Z').getTime()
+
+    beforeEach(() => {
+      jest.useFakeTimers()
+      jest.setSystemTime(FROZEN_NOW)
+    })
+
+    afterEach(() => {
+      jest.useRealTimers()
+    })
+
     it('is defined on the component', () => {
       const wrapper = mountPageHome()
       expect(wrapper.vm.$options.filters.relativeDate).toBeInstanceOf(Function)
@@ -286,18 +295,20 @@ describe('PageHome.vue', () => {
     it('returns a human-readable relative date string', () => {
       const wrapper = mountPageHome()
       const filter = wrapper.vm.$options.filters.relativeDate
-      const past = Date.now() - 60 * 1000
+      // 1 minute before frozen now
+      const past = FROZEN_NOW - 60 * 1000
       const result = filter(past)
       expect(typeof result).toBe('string')
       expect(result.length).toBeGreaterThan(0)
       wrapper.destroy()
     })
 
-    it('matches the output of date-fns formatDistance', () => {
+    it('matches the output of date-fns formatDistance for a fixed timestamp', () => {
       const wrapper = mountPageHome()
       const filter = wrapper.vm.$options.filters.relativeDate
-      const timestamp = Date.now() - 2 * 60 * 60 * 1000
-      const expected = formatDistance(timestamp, new Date())
+      // 2 hours before frozen now — both filter and test use the same frozen Date
+      const timestamp = FROZEN_NOW - 2 * 60 * 60 * 1000
+      const expected = formatDistance(timestamp, new Date(FROZEN_NOW))
       expect(filter(timestamp)).toBe(expected)
       wrapper.destroy()
     })
