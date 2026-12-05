@@ -125,6 +125,7 @@
 
 <script>
 export default {
+  name: 'MainLayout',
   data () {
     return {
       left: false,
