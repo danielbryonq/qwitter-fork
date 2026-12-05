@@ -21,7 +21,10 @@ jest.mock('src/boot/firebase', () => {
 
   const db = { collection: mockCollection }
 
-  // Expose helpers on the db object so tests can reach them via jest.requireMock
+  // Expose helpers on the db object so tests can reach them via jest.requireMock.
+  // The factory returns the raw db object; with Babel's CJS interop (no __esModule flag),
+  // `import db from 'src/boot/firebase'` receives the whole returned object as the default,
+  // which is exactly what PageHome.vue uses.
   db._mocks = { mockAdd, mockDelete, mockUpdate, mockDoc, mockOrderBy, mockCollection, mockOnSnapshot }
   db._getSnapshotCallback = () => _snapshotCallback
   db._setSnapshotCallback = (cb) => { _snapshotCallback = cb }
@@ -71,7 +74,7 @@ describe('PageHome', () => {
   describe('addNewQweet', () => {
     it('calls db.collection("qweets").add() with correct payload', async () => {
       const wrapper = mountPageHome()
-      wrapper.setData({ newQweetContent: 'Hello Qwitter!' })
+      await wrapper.setData({ newQweetContent: 'Hello Qwitter!' })
       await wrapper.vm.addNewQweet()
 
       expect(mockCollection).toHaveBeenCalledWith('qweets')
@@ -84,7 +87,7 @@ describe('PageHome', () => {
 
     it('clears newQweetContent after calling add()', async () => {
       const wrapper = mountPageHome()
-      wrapper.setData({ newQweetContent: 'Clear me' })
+      await wrapper.setData({ newQweetContent: 'Clear me' })
       await wrapper.vm.addNewQweet()
       expect(wrapper.vm.newQweetContent).toBe('')
     })
