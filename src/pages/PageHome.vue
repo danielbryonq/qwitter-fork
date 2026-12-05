@@ -107,27 +107,14 @@
 
 <script>
 import db from 'src/boot/firebase'
-import { formatDistance } from 'date-fns'
+import relativeDate from 'src/utils/relativeDate'
 
 export default {
   name: 'PageHome',
   data() {
     return {
       newQweetContent: '',
-      qweets: [
-        // {
-        //   id: 'ID1',
-        //   content: 'Be your own hero, its cheaper than a movie ticket.',
-        //   date: 1611653238221,
-        //   liked: false
-        // },
-        // {
-        //   id: 'ID2',
-        //   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed feugiat justo id viverra consequat. Integer feugiat lorem faucibus est ornare scelerisque. Donec tempus, nunc vitae semper sagittis, odio magna semper ipsum, et laoreet sapien mauris vitae arcu.',
-        //   date: 1611653252444,
-        //   liked: true
-        // },
-      ]
+      qweets: []
     }
   },
   methods: {
@@ -137,7 +124,6 @@ export default {
         date: Date.now(),
         liked: false
       }
-      // this.qweets.unshift(newQweet)
       db.collection('qweets').add(newQweet).then(function(docRef) {
         console.log('Document written with ID: ', docRef.id)
       }).catch(function(error) {
@@ -160,15 +146,12 @@ export default {
         console.log('Document successfully updated!')
       })
       .catch(function(error) {
-        // The document probably doesn't exist.
         console.error('Error updating document: ', error)
       })
     }
   },
   filters: {
-    relativeDate(value) {
-      return formatDistance(value, new Date())
-    }
+    relativeDate
   },
   mounted() {
     db.collection('qweets').orderBy('date').onSnapshot(snapshot => {
