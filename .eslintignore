@@ -1,0 +1,6 @@
+node_modules/
+dist/
+src-cordova/
+src-electron/icons/
+quasar.conf.js
+package-lock.json
